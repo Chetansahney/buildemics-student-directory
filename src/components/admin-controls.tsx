@@ -21,8 +21,8 @@ export function FeatureRow({ id, featured, programme }: { id: string; featured: 
   return (
     <div className="flex flex-wrap items-center gap-2">
       <label className="flex cursor-pointer items-center gap-2">
-        <input type="checkbox" className="size-4 accent-spark" checked={on} disabled={pending} onChange={(e) => commit(e.target.checked)} />
-        <span className={on ? "font-semibold text-spark" : "text-muted"}>{on ? "Featured" : "Not featured"}</span>
+        <input type="checkbox" className="size-4 accent-accent" checked={on} disabled={pending} onChange={(e) => commit(e.target.checked)} />
+        <span className={on ? "font-semibold text-accent" : "text-muted"}>{on ? "Featured" : "Not featured"}</span>
       </label>
       {on && (
         <>

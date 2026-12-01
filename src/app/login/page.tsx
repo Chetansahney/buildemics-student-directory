@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       title="Welcome back"
       subtitle="Log in to edit your profile card."
       aside={
-        <div className="mt-4 rounded-xl bg-lavender/70 px-4 py-3 text-[13px] text-deep">
+        <div className="mt-4 rounded-xl bg-tint/70 px-4 py-3 text-[13px] text-accent-strong">
           <p className="font-medium">Reviewing this project?</p>
           <p className="mt-0.5">Demo student: <code>demo@buildemics.test</code> / <code>demo-student-2026</code></p>
           <p>Admin: <code>admin@buildemics.test</code> / <code>demo-admin-2026</code></p>

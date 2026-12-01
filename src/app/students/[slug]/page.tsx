@@ -92,7 +92,7 @@ export default async function StudentPage({ params }: Props) {
               <ul className="space-y-2.5">
                 {p.awards.map((a) => (
                   <li key={a} className="flex gap-3 text-[15px] text-ink/85">
-                    <span className="mt-[9px] size-1 shrink-0 rounded-full bg-spark" aria-hidden /> {a}
+                    <span className="mt-[9px] size-1 shrink-0 rounded-full bg-accent" aria-hidden /> {a}
                   </li>
                 ))}
               </ul>
@@ -105,7 +105,7 @@ export default async function StudentPage({ params }: Props) {
             <Section title="Skills">
               <div className="flex flex-wrap gap-1.5">
                 {p.skills.map((s) => (
-                  <Link key={s} href={`/?skill=${encodeURIComponent(s)}`} className="tag transition-colors hover:border-spark/40 hover:text-spark">
+                  <Link key={s} href={`/?skill=${encodeURIComponent(s)}`} className="tag transition-colors hover:border-accent/40 hover:text-accent">
                     {s}
                   </Link>
                 ))}
@@ -117,7 +117,7 @@ export default async function StudentPage({ params }: Props) {
               <ul className="space-y-1.5 text-[14px]">
                 {p.subjects.map((s) => (
                   <li key={s}>
-                    <Link href={`/?subject=${encodeURIComponent(s)}`} className="text-ink/85 transition-colors hover:text-spark">
+                    <Link href={`/?subject=${encodeURIComponent(s)}`} className="text-ink/85 transition-colors hover:text-accent">
                       {s}
                     </Link>
                   </li>
@@ -130,14 +130,14 @@ export default async function StudentPage({ params }: Props) {
               <ul className="space-y-1.5 text-[14px]">
                 {p.links.map((l) => (
                   <li key={l.url}>
-                    <a href={l.url} rel="nofollow noopener" target="_blank" className="text-spark hover:underline">
+                    <a href={l.url} rel="nofollow noopener" target="_blank" className="text-accent hover:underline">
                       {l.label} <span aria-hidden>↗</span>
                     </a>
                   </li>
                 ))}
                 {p.contactEmail && (
                   <li>
-                    <a href={`mailto:${p.contactEmail}`} className="break-all text-spark hover:underline">{p.contactEmail}</a>
+                    <a href={`mailto:${p.contactEmail}`} className="break-all text-accent hover:underline">{p.contactEmail}</a>
                   </li>
                 )}
               </ul>
@@ -170,8 +170,8 @@ function Works({ items }: { items: WorkItem[] }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-[17px] font-semibold text-ink">
               {w.link ? (
-                <a href={w.link} target="_blank" rel="nofollow noopener" className="transition-colors hover:text-spark">
-                  {w.title} <span className="text-spark" aria-hidden>↗</span>
+                <a href={w.link} target="_blank" rel="nofollow noopener" className="transition-colors hover:text-accent">
+                  {w.title} <span className="text-accent" aria-hidden>↗</span>
                 </a>
               ) : (
                 w.title

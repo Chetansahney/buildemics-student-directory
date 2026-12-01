@@ -64,7 +64,7 @@ export function DirectoryFilters({ facets }: { facets: Facets }) {
           onChange={(e) => onQuery(e.target.value)}
           placeholder="Try &quot;students who did climate research&quot;"
           aria-label="Search students"
-          className="h-12 w-full rounded-full border border-line/80 bg-white pr-24 pl-11 text-[15px] text-ink shadow-card transition placeholder:text-subtle hover:border-ink/20 focus:border-spark focus:ring-[3px] focus:ring-spark/10 focus:outline-none"
+          className="h-12 w-full rounded-full border border-line/80 bg-white pr-24 pl-11 text-[15px] text-ink shadow-card transition placeholder:text-subtle hover:border-ink/20 focus:border-accent focus:ring-[3px] focus:ring-accent/10 focus:outline-none"
         />
         {pending && <span className="absolute top-1/2 right-4 -translate-y-1/2 text-[12px] text-subtle">Searching…</span>}
       </div>
@@ -74,7 +74,7 @@ export function DirectoryFilters({ facets }: { facets: Facets }) {
         <Select label="Grade" name="grade" value={params.get("grade") ?? ""} options={facets.grades} onChange={(v) => update("grade", v)} />
         <label
           className={`btn h-8 cursor-pointer border px-3 text-[13px] ${
-            params.get("featured") ? "border-spark/30 bg-spark/[0.08] text-spark" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
+            params.get("featured") ? "border-accent/30 bg-accent/[0.08] text-accent" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
           }`}
         >
           <input
@@ -127,8 +127,8 @@ function Select({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`h-8 max-w-[11rem] cursor-pointer appearance-none rounded-full border bg-[length:10px] bg-[right_0.7rem_center] bg-no-repeat pr-7 pl-3 text-[13px] transition-colors focus:ring-[3px] focus:ring-spark/10 focus:outline-none ${
-        value ? "border-spark/30 bg-spark/[0.08] text-spark" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
+      className={`h-8 max-w-[11rem] cursor-pointer appearance-none rounded-full border bg-[length:10px] bg-[right_0.7rem_center] bg-no-repeat pr-7 pl-3 text-[13px] transition-colors focus:ring-[3px] focus:ring-accent/10 focus:outline-none ${
+        value ? "border-accent/30 bg-accent/[0.08] text-accent" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
       }`}
       style={{ backgroundImage: CHEVRON }}
     >

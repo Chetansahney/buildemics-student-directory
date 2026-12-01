@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#F1F5F6", fontFamily: "sans-serif" }}>
-        <div style={{ height: 18, display: "flex", backgroundImage: "linear-gradient(90deg, #BA8CEE, #5C1FD0, #2F1AA3)" }} />
+        <div style={{ height: 10, display: "flex", background: "#252829" }} />
         <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "56px 72px", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
             <div
@@ -30,7 +30,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 color: "white",
                 fontSize: 72,
                 fontWeight: 800,
-                backgroundImage: "linear-gradient(135deg, #BA8CEE, #5C1FD0 45%, #2F1AA3)",
+                background: "#252829",
               }}
             >
               {initials(name)}
@@ -38,7 +38,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
               {p?.featured && (
                 <div style={{ display: "flex" }}>
-                  <div style={{ background: "#5C1FD0", color: "white", fontSize: 24, fontWeight: 700, padding: "6px 18px", borderRadius: 999 }}>
+                  <div style={{ background: "#252829", color: "white", fontSize: 24, fontWeight: 700, padding: "6px 18px", borderRadius: 999 }}>
                     ★ Buildemics Researcher
                   </div>
                 </div>
@@ -51,12 +51,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ display: "flex", gap: 12 }}>
               {skills.map((s) => (
-                <div key={s} style={{ background: "#F4F2FF", color: "#2F1AA3", fontSize: 24, fontWeight: 600, padding: "8px 18px", borderRadius: 999 }}>
+                <div key={s} style={{ background: "#E8ECEE", color: "#252829", fontSize: 24, fontWeight: 600, padding: "8px 18px", borderRadius: 999 }}>
                   {s}
                 </div>
               ))}
             </div>
-            <div style={{ fontSize: 26, fontWeight: 700, color: "#5C1FD0" }}>Buildemics Student Directory</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: "#252829" }}>Buildemics Student Directory</div>
           </div>
         </div>
       </div>

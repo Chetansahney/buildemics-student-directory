@@ -2,10 +2,10 @@ import { initials } from "@/lib/profile";
 
 /** Deterministic soft tint per name so the grid isn't a wall of identical purple squares. */
 const TINTS = [
-  "bg-lavender text-spark",
-  "bg-[#eef0ff] text-deep",
-  "bg-[#f6effd] text-[#7a3fd6]",
-  "bg-[#eef4f6] text-ink",
+  "bg-tint text-ink",
+  "bg-[#dfe4e6] text-ink",
+  "bg-ink text-white",
+  "bg-white text-ink ring-1 ring-line ring-inset",
 ];
 
 function tintFor(name: string) {
@@ -28,7 +28,7 @@ export function ResearcherBadge({ programme, compact }: { programme?: string | n
   return (
     <span
       title={programme ? `Completed: ${programme}` : "Completed a Buildemics research programme"}
-      className="inline-flex items-center gap-1 rounded-full bg-spark/[0.08] px-2 py-0.5 text-[12px] font-medium text-spark"
+      className="inline-flex items-center gap-1 rounded-full bg-accent/[0.08] px-2 py-0.5 text-[12px] font-medium text-accent"
     >
       <svg viewBox="0 0 16 16" className="size-3" fill="currentColor" aria-hidden>
         <path d="M8 .8l2 4.3 4.6.6-3.4 3.2.9 4.6L8 11.2l-4.1 2.3.9-4.6L1.4 5.7 6 5.1 8 .8z" />

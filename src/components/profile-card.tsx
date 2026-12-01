@@ -7,7 +7,7 @@ export function ProfileCard({ p }: { p: PublicProfile }) {
   const meta = [p.school, p.grade ? gradeLabel(p.grade) : ""].filter(Boolean).join(" · ");
   const highlight = p.research[0] ?? p.projects[0];
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line/80 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:shadow-lift focus-within:border-spark">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-line/80 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-accent-soft/60 hover:shadow-lift focus-within:border-accent">
       <div className="flex items-start gap-3">
         <Avatar name={p.name} />
         <div className="min-w-0 flex-1 pt-0.5">
@@ -29,7 +29,7 @@ export function ProfileCard({ p }: { p: PublicProfile }) {
       <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-ink/85">{p.headline}</p>
 
       {highlight && (
-        <p className="mt-3 line-clamp-1 border-l-2 border-lilac/70 pl-2.5 text-[13px] text-muted">
+        <p className="mt-3 line-clamp-1 border-l-2 border-accent-soft/70 pl-2.5 text-[13px] text-muted">
           <span className="text-subtle">{p.research[0] ? "Research" : "Project"} · </span>
           {highlight.title}
         </p>
@@ -40,7 +40,7 @@ export function ProfileCard({ p }: { p: PublicProfile }) {
           <Link
             key={s}
             href={`/?skill=${encodeURIComponent(s)}`}
-            className="tag transition-colors hover:border-spark/40 hover:text-spark"
+            className="tag transition-colors hover:border-accent/40 hover:text-accent"
             title={`Students skilled in ${s}`}
           >
             {s}
@@ -51,7 +51,7 @@ export function ProfileCard({ p }: { p: PublicProfile }) {
 
       <span
         aria-hidden
-        className="absolute top-5 right-5 text-subtle opacity-0 transition duration-200 group-hover:translate-x-0.5 group-hover:text-spark group-hover:opacity-100"
+        className="absolute top-5 right-5 text-subtle opacity-0 transition duration-200 group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100"
       >
         →
       </span>

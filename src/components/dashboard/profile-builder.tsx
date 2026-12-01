@@ -154,7 +154,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
         {/* STEP 1: consent */}
         <section className="panel p-6 sm:p-7" aria-labelledby="consent-h">
           <StepTitle n={1} id="consent-h" title="Directory consent" />
-          <label className="mt-4 flex cursor-pointer items-start gap-4 rounded-xl border border-line/80 p-4 transition-colors hover:border-lilac/70">
+          <label className="mt-4 flex cursor-pointer items-start gap-4 rounded-xl border border-line/80 p-4 transition-colors hover:border-accent-soft/70">
             <Toggle checked={consent} disabled={consentPending} onChange={toggleConsent} label="Show my profile in the Buildemics public directory" />
             <span>
               <span className="block text-[15px] font-medium">Show my profile in the Buildemics public directory.</span>
@@ -175,12 +175,12 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
 
           <div className="mt-4">
             <span className="label">Resume (PDF)</span>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-chalk/50 px-4 py-8 text-center transition-colors hover:border-spark/50 hover:bg-lavender/40">
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-chalk/50 px-4 py-8 text-center transition-colors hover:border-accent/50 hover:bg-tint/40">
               <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(e) => setResume(e.target.files?.[0] ?? null)} />
-              <span className="text-[14px] font-medium text-spark">{resume ? resume.name : "Choose a PDF"}</span>
+              <span className="text-[14px] font-medium text-accent">{resume ? resume.name : "Choose a PDF"}</span>
               <span className="text-[12px] text-muted">{resume ? `${(resume.size / 1024).toFixed(0)} KB` : "Max 4 MB. Messy formatting is fine."}</span>
             </label>
-            <a href="/sample-resume.pdf" download className="mt-1.5 inline-block text-[12px] text-muted hover:text-spark">
+            <a href="/sample-resume.pdf" download className="mt-1.5 inline-block text-[12px] text-muted hover:text-accent">
               No resume handy? Download a sample to try.
             </a>
           </div>
@@ -191,7 +191,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
               {projects.length < 6 && (
                 <button
                   type="button"
-                  className="text-sm font-semibold text-spark hover:underline"
+                  className="text-sm font-semibold text-accent hover:underline"
                   onClick={() => setProjects((p) => [...p, { id: rowId++, title: "", link: "", description: "", file: null }])}
                 >
                   + Add project
@@ -213,7 +213,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
                     onChange={(e) => setProjects((ps) => ps.map((x) => (x.id === p.id ? { ...x, description: e.target.value } : x)))}
                   />
                   <div className="mt-2 flex items-center justify-between gap-2">
-                    <label className="cursor-pointer text-[12px] text-muted hover:text-spark">
+                    <label className="cursor-pointer text-[12px] text-muted hover:text-accent">
                       <input
                         type="file"
                         accept=".pdf,.txt,.md,.ipynb,.py,.csv"
@@ -250,7 +250,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
         {/* STEP 3: review & edit */}
         <section id="editor" className="panel scroll-mt-20 p-6 sm:p-7" aria-labelledby="edit-h">
           <StepTitle n={3} id="edit-h" title="Review and edit" />
-          {aiBanner && <p className="mt-3 rounded-xl bg-lavender px-3 py-2 text-sm text-deep">{aiBanner}</p>}
+          {aiBanner && <p className="mt-3 rounded-xl bg-tint px-3 py-2 text-sm text-accent-strong">{aiBanner}</p>}
           {warnings.length > 0 && (
             <ul className="mt-2 space-y-1 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
               {warnings.map((w) => (
@@ -290,7 +290,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
             <div className="flex items-center justify-between">
               <span className="label mb-0">Links</span>
               {card.links.length < 8 && (
-                <button type="button" className="text-sm font-semibold text-spark hover:underline" onClick={() => edit("links", [...card.links, { label: "", url: "" }])}>
+                <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => edit("links", [...card.links, { label: "", url: "" }])}>
                   + Add link
                 </button>
               )}
@@ -369,7 +369,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
 
         <div className="panel space-y-2 p-4">
           {msg && (
-            <p role="status" className={`rounded-xl px-3 py-2 text-sm ${msg.kind === "err" ? "bg-red-50 text-red-700" : msg.kind === "ok" ? "bg-emerald-50 text-emerald-800" : "bg-lavender text-deep"}`}>
+            <p role="status" className={`rounded-xl px-3 py-2 text-sm ${msg.kind === "err" ? "bg-red-50 text-red-700" : msg.kind === "ok" ? "bg-emerald-50 text-emerald-800" : "bg-tint text-accent-strong"}`}>
               {msg.text}
             </p>
           )}
@@ -395,7 +395,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
             </>
           )}
           {isLive && (
-            <Link href={`/students/${slug}`} className="block text-center text-sm font-semibold text-spark hover:underline" target="_blank">
+            <Link href={`/students/${slug}`} className="block text-center text-sm font-semibold text-accent hover:underline" target="_blank">
               View my public profile ↗
             </Link>
           )}
@@ -408,7 +408,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
 function StepTitle({ n, title, id }: { n: number; title: string; id: string }) {
   return (
     <h2 id={id} className="flex items-baseline gap-3 text-[17px] font-semibold">
-      <span className="font-display text-[13px] font-semibold text-spark tabular">0{n}</span>
+      <span className="font-display text-[13px] font-semibold text-accent tabular">0{n}</span>
       {title}
     </h2>
   );
@@ -432,7 +432,7 @@ function Toggle({ checked, onChange, disabled, label, small }: { checked: boolea
         e.preventDefault();
         onChange(!checked);
       }}
-      className={`relative shrink-0 rounded-full transition-colors ${small ? "h-5 w-9" : "h-6 w-11"} ${checked ? "bg-spark" : "bg-ink/15"} disabled:opacity-60`}
+      className={`relative shrink-0 rounded-full transition-colors ${small ? "h-5 w-9" : "h-6 w-11"} ${checked ? "bg-accent" : "bg-ink/15"} disabled:opacity-60`}
     >
       <span
         className={`absolute top-0.5 left-0.5 rounded-full bg-white shadow transition ${small ? "size-4" : "size-5"} ${checked ? (small ? "translate-x-4" : "translate-x-5") : ""}`}
@@ -464,7 +464,7 @@ function WorkEditor({ title, items, onChange }: { title: string; items: WorkItem
     <div className="mt-6">
       <div className="flex items-center justify-between">
         <span className="label mb-0">{title}</span>
-        <button type="button" className="text-sm font-semibold text-spark hover:underline" onClick={() => onChange([...items, { title: "", summary: "", tags: [], role: undefined, year: undefined, link: undefined }])}>
+        <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => onChange([...items, { title: "", summary: "", tags: [], role: undefined, year: undefined, link: undefined }])}>
           + Add
         </button>
       </div>

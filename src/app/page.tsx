@@ -52,7 +52,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
         <p className="eyebrow">Student directory · {total} profiles</p>
         <h1 className="mt-4 max-w-2xl text-[34px] font-semibold text-ink sm:text-[52px] sm:leading-[1.05]">
-          School students doing <span className="text-spark">real research.</span>
+          School students doing <span className="text-subtle">real research.</span>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">
           See what Buildemics students have researched and built with PhD mentors. Search by skill, subject, grade or project.
@@ -66,7 +66,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
             <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 text-[13px] text-muted">
               <span className="mr-1 text-subtle">Try</span>
               {["climate research", "machine learning", "brain", "robotics", "health"].map((t) => (
-                <Link key={t} href={`/?q=${encodeURIComponent(t)}`} className="rounded-full px-2.5 py-1 transition-colors hover:bg-white hover:text-spark">
+                <Link key={t} href={`/?q=${encodeURIComponent(t)}`} className="rounded-full px-2.5 py-1 transition-colors hover:bg-white hover:text-accent">
                   {t}
                 </Link>
               ))}
@@ -109,14 +109,14 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
           </div>
         )}
 
-        <section className="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-deep px-7 py-9 text-white sm:flex-row sm:items-center sm:px-10">
+        <section className="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent-strong px-7 py-9 text-white sm:flex-row sm:items-center sm:px-10">
           <div>
             <h2 className="text-[22px] font-semibold">Are you a student?</h2>
             <p className="mt-1.5 max-w-md text-[15px] text-white/70">
               Upload your resume, AI drafts your profile, you choose what goes public. Takes about two minutes.
             </p>
           </div>
-          <Link href="/signup" className="btn shrink-0 bg-white px-5 text-deep hover:bg-lavender">
+          <Link href="/signup" className="btn shrink-0 bg-white px-5 text-accent-strong hover:bg-tint">
             Create your profile
           </Link>
         </section>

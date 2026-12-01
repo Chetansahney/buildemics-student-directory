@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Buildemics brand */
-  --color-spark: #5c1fd0;
-  --color-deep: #2f1aa3;
-  --color-lilac: #ba8cee;
+  /* Monochrome palette built on the Buildemics Ink and Chalk colours */
   --color-ink: #252829;
   --color-chalk: #f1f5f6;
-  --color-lavender: #f4f2ff;
+  --color-accent: #252829; /* primary buttons, links, active states */
+  --color-accent-strong: #0e1011; /* hover, dark sections */
+  --color-accent-soft: #c3c9cc; /* hover borders, rules */
+  --color-tint: #e8ecee; /* soft surfaces, chips, avatars */
 
   /* Neutrals derived from Ink, for hierarchy without new hues */
   --color-muted: #6b7275;
@@ -19,7 +19,7 @@
   --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(37 40 41 / 0.04), 0 1px 1px rgb(37 40 41 / 0.02);
-  --shadow-lift: 0 1px 2px rgb(37 40 41 / 0.04), 0 12px 28px -10px rgb(47 26 163 / 0.16);
+  --shadow-lift: 0 1px 2px rgb(37 40 41 / 0.04), 0 12px 28px -10px rgb(14 16 17 / 0.14);
 }
 
 html {
@@ -55,12 +55,12 @@ p {
 }
 
 ::selection {
-  background: var(--color-lavender);
-  color: var(--color-deep);
+  background: var(--color-tint);
+  color: var(--color-accent-strong);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-spark);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -72,7 +72,7 @@ p {
   @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-medium whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45;
 }
 @utility btn-primary {
-  @apply btn bg-spark text-white hover:bg-deep;
+  @apply btn bg-accent text-white hover:bg-accent-strong;
 }
 @utility btn-secondary {
   @apply btn border border-line bg-white text-ink hover:border-ink/25;
@@ -81,7 +81,7 @@ p {
   @apply btn text-muted hover:bg-ink/[0.04] hover:text-ink;
 }
 @utility input {
-  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink transition-colors placeholder:text-subtle hover:border-ink/20 focus:border-spark focus:ring-[3px] focus:ring-spark/10 focus:outline-none;
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink transition-colors placeholder:text-subtle hover:border-ink/20 focus:border-accent focus:ring-[3px] focus:ring-accent/10 focus:outline-none;
 }
 @utility label {
   @apply mb-1.5 block text-[13px] font-medium text-ink;
@@ -90,7 +90,7 @@ p {
   @apply text-[12px] font-medium tracking-[0.06em] text-subtle uppercase;
 }
 @utility chip {
-  @apply inline-flex items-center rounded-full bg-lavender px-2.5 py-0.5 text-[12px] font-medium text-deep;
+  @apply inline-flex items-center rounded-full bg-tint px-2.5 py-0.5 text-[12px] font-medium text-accent-strong;
 }
 @utility tag {
   @apply inline-flex items-center rounded-md border border-hairline bg-white px-2 py-0.5 text-[12px] text-muted;

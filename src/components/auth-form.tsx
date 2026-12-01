@@ -32,9 +32,9 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
       </button>
       <p className="text-center text-[13px] text-muted">
         {mode === "login" ? (
-          <>New here? <Link className="font-medium text-spark hover:underline" href="/signup">Create a profile</Link></>
+          <>New here? <Link className="font-medium text-accent hover:underline" href="/signup">Create a profile</Link></>
         ) : (
-          <>Already have an account? <Link className="font-medium text-spark hover:underline" href="/login">Log in</Link></>
+          <>Already have an account? <Link className="font-medium text-accent hover:underline" href="/login">Log in</Link></>
         )}
       </p>
     </form>

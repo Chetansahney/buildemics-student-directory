@@ -18,7 +18,7 @@ export function AuthShell({ title, subtitle, children, aside }: { title: string;
             ["Publish", "Your card goes live with its own shareable link."],
           ].map(([t, d], i) => (
             <li key={t} className="flex gap-4">
-              <span className="font-display text-[13px] font-semibold text-spark tabular">0{i + 1}</span>
+              <span className="font-display text-[13px] font-semibold text-accent tabular">0{i + 1}</span>
               <span>
                 <span className="block text-[15px] font-medium text-ink">{t}</span>
                 <span className="text-[14px] text-muted">{d}</span>

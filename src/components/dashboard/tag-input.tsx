@@ -20,11 +20,11 @@ export function TagInput({ label, values, onChange, max, placeholder }: { label:
       <label htmlFor={id} className="label">
         {label} <span className="font-normal normal-case">({values.length}/{max})</span>
       </label>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-white p-2 focus-within:border-spark focus-within:ring-2 focus-within:ring-spark/15">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-white p-2 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
         {values.map((v) => (
           <span key={v} className="chip gap-1 pr-1.5">
             {v}
-            <button type="button" aria-label={`Remove ${v}`} className="rounded-full px-1 text-deep/60 hover:bg-white hover:text-red-600" onClick={() => onChange(values.filter((x) => x !== v))}>
+            <button type="button" aria-label={`Remove ${v}`} className="rounded-full px-1 text-accent-strong/60 hover:bg-white hover:text-red-600" onClick={() => onChange(values.filter((x) => x !== v))}>
               ×
             </button>
           </span>
