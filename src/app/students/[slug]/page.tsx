@@ -35,49 +35,46 @@ export default async function StudentPage({ params }: Props) {
   const meta = [p.school, p.grade && gradeLabel(p.grade), p.location].filter(Boolean);
 
   return (
-    <article className="pb-6">
+    <article className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
       <JsonLd data={profileJsonLd(p)} />
 
-      <header className="border-b border-line bg-white">
-        <div className="brand-gradient h-24 sm:h-32">
-          <nav aria-label="Breadcrumb" className="mx-auto max-w-4xl px-4 pt-4 text-xs text-white/80 sm:px-6">
-            <Link href="/" className="hover:text-white">← Student Directory</Link> <span aria-hidden>/</span> <span>{p.name}</span>
-          </nav>
-        </div>
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="flex flex-col gap-4 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-end gap-4">
-              <div className="-mt-12 rounded-3xl bg-white p-1.5 sm:-mt-16">
-                <Avatar name={p.name} size="lg" />
-              </div>
-              <div className="min-w-0 pb-1">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{p.name}</h1>
-                {meta.length > 0 && <p className="mt-0.5 text-sm text-muted">{meta.join(" · ")}</p>}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <ShareButton title={p.name} text={p.headline} />
-              <a href={`/students/${p.slug}.md`} className="btn-ghost px-3 py-2 text-xs" title="Plain-text version for AI assistants">Markdown</a>
+      <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+        <Link href="/" className="transition-colors hover:text-ink">← All students</Link>
+      </nav>
+
+      <header className="mt-8 border-b border-line/70 pb-10">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex items-start gap-5">
+            <Avatar name={p.name} size="lg" />
+            <div className="min-w-0 pt-1">
+              {p.featured && (
+                <div className="mb-2">
+                  <ResearcherBadge programme={p.programme} />
+                </div>
+              )}
+              <h1 className="text-[30px] font-semibold text-ink sm:text-[40px]">{p.name}</h1>
+              {meta.length > 0 && <p className="mt-1.5 text-[14px] text-muted">{meta.join(" · ")}</p>}
             </div>
           </div>
-          {p.featured && (
-            <div className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-lilac/60 bg-lavender px-4 py-3 text-sm">
-              <ResearcherBadge programme={p.programme} />
-              <span className="text-deep">Completed {p.programme || "a Buildemics research programme"} with a PhD mentor.</span>
-            </div>
-          )}
-          <p className="pb-6 text-lg leading-relaxed text-ink">{p.headline}</p>
-          {p.sample && (
-            <p className="-mt-3 pb-5 text-xs text-muted">Sample profile: a fictional student created to demonstrate the directory.</p>
-          )}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ShareButton title={p.name} text={p.headline} />
+            <a href={`/students/${p.slug}.md`} className="btn-ghost" title="Plain-text version for AI assistants">.md</a>
+          </div>
         </div>
+        <p className="mt-7 max-w-3xl font-display text-[20px] leading-snug font-medium text-ink/90 sm:text-[24px]">{p.headline}</p>
+        {p.featured && (
+          <p className="mt-3 text-[14px] text-muted">
+            Completed <span className="text-ink">{p.programme || "a Buildemics research programme"}</span> with a PhD mentor.
+          </p>
+        )}
+        {p.sample && <p className="mt-3 text-[12px] text-subtle">Sample profile: a fictional student created to demonstrate the directory.</p>}
       </header>
 
-      <div className="mx-auto grid max-w-4xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-[1fr_16rem]">
-        <div className="space-y-6">
+      <div className="grid gap-12 py-10 md:grid-cols-[1fr_15rem] md:gap-16">
+        <div className="min-w-0 space-y-12">
           {p.bio && (
             <Section title="About">
-              <p className="leading-relaxed text-ink/90">{p.bio}</p>
+              <p className="max-w-2xl text-[16px] leading-[1.7] text-ink/85">{p.bio}</p>
             </Section>
           )}
           {p.research.length > 0 && (
@@ -91,11 +88,11 @@ export default async function StudentPage({ params }: Props) {
             </Section>
           )}
           {p.awards.length > 0 && (
-            <Section title="Awards & achievements">
-              <ul className="space-y-2">
+            <Section title="Awards">
+              <ul className="space-y-2.5">
                 {p.awards.map((a) => (
-                  <li key={a} className="flex gap-2 text-ink/90">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-spark" aria-hidden /> {a}
+                  <li key={a} className="flex gap-3 text-[15px] text-ink/85">
+                    <span className="mt-[9px] size-1 shrink-0 rounded-full bg-spark" aria-hidden /> {a}
                   </li>
                 ))}
               </ul>
@@ -103,12 +100,12 @@ export default async function StudentPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-6">
+        <aside className="space-y-9 md:border-l md:border-line/70 md:pl-8">
           {p.skills.length > 0 && (
             <Section title="Skills">
               <div className="flex flex-wrap gap-1.5">
                 {p.skills.map((s) => (
-                  <Link key={s} href={`/?skill=${encodeURIComponent(s)}`} className="chip hover:bg-spark hover:text-white">
+                  <Link key={s} href={`/?skill=${encodeURIComponent(s)}`} className="tag transition-colors hover:border-spark/40 hover:text-spark">
                     {s}
                   </Link>
                 ))}
@@ -117,35 +114,37 @@ export default async function StudentPage({ params }: Props) {
           )}
           {p.subjects.length > 0 && (
             <Section title="Subjects">
-              <div className="flex flex-wrap gap-1.5">
+              <ul className="space-y-1.5 text-[14px]">
                 {p.subjects.map((s) => (
-                  <Link key={s} href={`/?subject=${encodeURIComponent(s)}`} className="chip bg-chalk text-ink hover:bg-spark hover:text-white">
-                    {s}
-                  </Link>
+                  <li key={s}>
+                    <Link href={`/?subject=${encodeURIComponent(s)}`} className="text-ink/85 transition-colors hover:text-spark">
+                      {s}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Section>
           )}
           {(p.links.length > 0 || p.contactEmail) && (
             <Section title="Links">
-              <ul className="space-y-2 text-sm">
+              <ul className="space-y-1.5 text-[14px]">
                 {p.links.map((l) => (
                   <li key={l.url}>
-                    <a href={l.url} rel="nofollow noopener" target="_blank" className="font-medium text-spark hover:underline">
-                      {l.label} ↗
+                    <a href={l.url} rel="nofollow noopener" target="_blank" className="text-spark hover:underline">
+                      {l.label} <span aria-hidden>↗</span>
                     </a>
                   </li>
                 ))}
                 {p.contactEmail && (
                   <li>
-                    <a href={`mailto:${p.contactEmail}`} className="font-medium text-spark hover:underline">{p.contactEmail}</a>
+                    <a href={`mailto:${p.contactEmail}`} className="break-all text-spark hover:underline">{p.contactEmail}</a>
                   </li>
                 )}
               </ul>
             </Section>
           )}
-          <p className="text-xs leading-relaxed text-muted">
-            Published by {p.name.split(" ")[0]} with consent. Last updated{" "}
+          <p className="text-[12px] leading-relaxed text-subtle">
+            Published with the student&apos;s consent. Updated{" "}
             <time dateTime={p.updatedAt.toISOString()}>{p.updatedAt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time>.
           </p>
         </aside>
@@ -156,8 +155,8 @@ export default async function StudentPage({ params }: Props) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="panel p-5 sm:p-6">
-      <h2 className="mb-3 text-xs font-bold tracking-wider text-muted uppercase">{title}</h2>
+    <section>
+      <h2 className="eyebrow mb-4">{title}</h2>
       {children}
     </section>
   );
@@ -165,24 +164,27 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Works({ items }: { items: WorkItem[] }) {
   return (
-    <ul className="space-y-5">
+    <ul className="divide-y divide-line/70">
       {items.map((w, i) => (
-        <li key={`${w.title}-${i}`} className="border-l-2 border-lilac pl-4">
-          <h3 className="font-semibold text-ink">
-            {w.link ? (
-              <a href={w.link} target="_blank" rel="nofollow noopener" className="hover:text-spark">
-                {w.title} <span className="text-spark">↗</span>
-              </a>
-            ) : (
-              w.title
-            )}
-          </h3>
-          {(w.role || w.year) && <p className="text-xs text-muted">{[w.role, w.year].filter(Boolean).join(" · ")}</p>}
-          {w.summary && <p className="mt-1.5 text-sm leading-relaxed text-ink/85">{w.summary}</p>}
+        <li key={`${w.title}-${i}`} className="py-5 first:pt-0 last:pb-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="text-[17px] font-semibold text-ink">
+              {w.link ? (
+                <a href={w.link} target="_blank" rel="nofollow noopener" className="transition-colors hover:text-spark">
+                  {w.title} <span className="text-spark" aria-hidden>↗</span>
+                </a>
+              ) : (
+                w.title
+              )}
+            </h3>
+            {w.year && <span className="text-[13px] text-subtle tabular">{w.year}</span>}
+          </div>
+          {w.role && <p className="mt-0.5 text-[13px] text-muted">{w.role}</p>}
+          {w.summary && <p className="mt-2 max-w-2xl text-[15px] leading-[1.65] text-ink/80">{w.summary}</p>}
           {w.tags.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {w.tags.map((t) => (
-                <span key={t} className="rounded-md bg-chalk px-2 py-0.5 text-[11px] text-muted">{t}</span>
+                <span key={t} className="tag">{t}</span>
               ))}
             </div>
           )}

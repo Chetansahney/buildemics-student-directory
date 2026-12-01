@@ -17,10 +17,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const { welcome } = await searchParams;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
-        <p className="text-sm text-muted">Signed in as {user.email}</p>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{welcome ? "Welcome! Let's build your card." : "My profile"}</h1>
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <div className="mb-8">
+        <p className="text-[13px] text-muted">Signed in as {user.email}</p>
+        <h1 className="mt-1 text-[28px] font-semibold sm:text-[34px]">{welcome ? "Welcome! Let's build your card." : "My profile"}</h1>
       </div>
       <ProfileBuilder
         initial={{

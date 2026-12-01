@@ -49,31 +49,24 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
         }}
       />
 
-      <section className="relative overflow-hidden border-b border-line bg-white">
-        <div className="pointer-events-none absolute -top-40 -right-32 size-[28rem] rounded-full bg-lilac/25 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-48 -left-40 size-[26rem] rounded-full bg-lavender blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16">
-          <p className="chip mb-4">{total} student profiles · free to browse</p>
-          <h1 className="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">
-            School students doing <span className="text-gradient">real research</span>.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
-            Browse what Buildemics students have researched and built with PhD mentors. Search by skill, subject, grade or project.
-          </p>
-          <div className="mt-8 max-w-4xl">
-            <Suspense>
-              <DirectoryFilters facets={facets} />
-            </Suspense>
-          </div>
+      <section className="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
+        <p className="eyebrow">Student directory · {total} profiles</p>
+        <h1 className="mt-4 max-w-2xl text-[34px] font-semibold text-ink sm:text-[52px] sm:leading-[1.05]">
+          School students doing <span className="text-spark">real research.</span>
+        </h1>
+        <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">
+          See what Buildemics students have researched and built with PhD mentors. Search by skill, subject, grade or project.
+        </p>
+
+        <div className="mt-9 max-w-3xl">
+          <Suspense>
+            <DirectoryFilters facets={facets} />
+          </Suspense>
           {!filtering && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
-              <span>Try:</span>
+            <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 text-[13px] text-muted">
+              <span className="mr-1 text-subtle">Try</span>
               {["climate research", "machine learning", "brain", "robotics", "health"].map((t) => (
-                <Link
-                  key={t}
-                  href={`/?q=${encodeURIComponent(t)}`}
-                  className="rounded-full border border-line bg-white px-3 py-1 hover:border-spark hover:text-spark"
-                >
+                <Link key={t} href={`/?q=${encodeURIComponent(t)}`} className="rounded-full px-2.5 py-1 transition-colors hover:bg-white hover:text-spark">
                   {t}
                 </Link>
               ))}
@@ -82,58 +75,64 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {filtering && (
-          <p className="mb-5 text-sm text-muted" aria-live="polite">
-            {results.length} {results.length === 1 ? "student" : "students"} found
-            {filters.q && mode === "semantic" && " · ranked by meaning (semantic search)"}
-            {filters.q && mode === "keyword" && " · matched on topics and related concepts"}
+          <p className="mb-5 text-[13px] text-muted tabular" aria-live="polite">
+            {results.length} {results.length === 1 ? "student" : "students"}
+            {filters.q && mode === "semantic" && <span className="text-subtle"> · ranked by meaning</span>}
+            {filters.q && mode === "keyword" && <span className="text-subtle"> · matched on topics and related concepts</span>}
           </p>
         )}
 
         {results.length === 0 ? (
-          <div className="panel p-10 text-center">
-            <p className="text-lg font-semibold">No students match that yet.</p>
-            <p className="mt-1 text-muted">Try a broader topic, or clear the filters.</p>
-            <Link href="/" className="btn-secondary mt-5">
-              Clear filters
-            </Link>
+          <div className="rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+            <p className="font-display text-[18px] font-semibold">No students match that yet</p>
+            <p className="mt-1 text-[14px] text-muted">Try a broader topic, or clear the filters.</p>
+            <Link href="/" className="btn-secondary mt-5">Clear filters</Link>
           </div>
         ) : filtering ? (
           <Grid items={results} />
         ) : (
-          <>
+          <div className="space-y-14">
             {featured.length > 0 && (
-              <section aria-labelledby="featured-h" className="mb-10">
-                <h2 id="featured-h" className="text-xl font-bold">
-                  Buildemics Researchers
-                </h2>
-                <p className="mb-4 text-sm text-muted">Students who completed a research programme with a Buildemics PhD mentor.</p>
+              <section aria-labelledby="featured-h">
+                <SectionHead id="featured-h" title="Buildemics Researchers" note="Completed a research programme with a Buildemics PhD mentor" />
                 <Grid items={featured} />
               </section>
             )}
             {others.length > 0 && (
               <section aria-labelledby="all-h">
-                <h2 id="all-h" className="mb-4 text-xl font-bold">
-                  More students
-                </h2>
+                <SectionHead id="all-h" title="All students" />
                 <Grid items={others} />
               </section>
             )}
-          </>
+          </div>
         )}
 
-        <div className="brand-gradient mt-14 flex flex-col items-start justify-between gap-4 rounded-3xl p-8 text-white sm:flex-row sm:items-center">
+        <section className="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-deep px-7 py-9 text-white sm:flex-row sm:items-center sm:px-10">
           <div>
-            <h2 className="text-xl font-bold">Are you a student? Add your profile in two minutes.</h2>
-            <p className="mt-1 text-white/80">Upload your resume, AI drafts your card, you review it and choose what is public.</p>
+            <h2 className="text-[22px] font-semibold">Are you a student?</h2>
+            <p className="mt-1.5 max-w-md text-[15px] text-white/70">
+              Upload your resume, AI drafts your profile, you choose what goes public. Takes about two minutes.
+            </p>
           </div>
-          <Link href="/signup" className="btn shrink-0 bg-white text-spark hover:bg-lavender">
-            Create my profile
+          <Link href="/signup" className="btn shrink-0 bg-white px-5 text-deep hover:bg-lavender">
+            Create your profile
           </Link>
-        </div>
+        </section>
       </div>
     </>
+  );
+}
+
+function SectionHead({ id, title, note }: { id: string; title: string; note?: string }) {
+  return (
+    <div className="mb-5 flex flex-col gap-0.5 border-b border-line/70 pb-3 sm:flex-row sm:items-baseline sm:justify-between">
+      <h2 id={id} className="text-[18px] font-semibold">
+        {title}
+      </h2>
+      {note && <p className="text-[13px] text-muted">{note}</p>}
+    </div>
   );
 }
 

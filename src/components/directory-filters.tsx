@@ -3,6 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
+const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1a4' stroke-width='1.5'/%3E%3C/svg%3E")`;
+
 type Facets = { skills: string[]; subjects: string[]; grades: string[] };
 
 export function DirectoryFilters({ facets }: { facets: Facets }) {
@@ -52,7 +54,7 @@ export function DirectoryFilters({ facets }: { facets: Facets }) {
       }}
     >
       <div className="relative">
-        <svg className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+        <svg className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-subtle" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <circle cx="9" cy="9" r="6" />
           <path d="M14 14l4 4" strokeLinecap="round" />
         </svg>
@@ -62,17 +64,17 @@ export function DirectoryFilters({ facets }: { facets: Facets }) {
           onChange={(e) => onQuery(e.target.value)}
           placeholder="Try &quot;students who did climate research&quot;"
           aria-label="Search students"
-          className="input h-13 rounded-2xl pr-24 pl-12 text-base shadow-sm"
+          className="h-12 w-full rounded-full border border-line/80 bg-white pr-24 pl-11 text-[15px] text-ink shadow-card transition placeholder:text-subtle hover:border-ink/20 focus:border-spark focus:ring-[3px] focus:ring-spark/10 focus:outline-none"
         />
-        {pending && <span className="absolute top-1/2 right-4 -translate-y-1/2 text-xs text-muted">Searching…</span>}
+        {pending && <span className="absolute top-1/2 right-4 -translate-y-1/2 text-[12px] text-subtle">Searching…</span>}
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5">
         <Select label="Skill" name="skill" value={params.get("skill") ?? ""} options={facets.skills} onChange={(v) => update("skill", v)} />
         <Select label="Subject" name="subject" value={params.get("subject") ?? ""} options={facets.subjects} onChange={(v) => update("subject", v)} />
         <Select label="Grade" name="grade" value={params.get("grade") ?? ""} options={facets.grades} onChange={(v) => update("grade", v)} />
         <label
-          className={`btn cursor-pointer border px-3.5 py-2 ${
-            params.get("featured") ? "border-spark bg-spark text-white" : "border-line bg-white text-ink hover:border-spark"
+          className={`btn h-8 cursor-pointer border px-3 text-[13px] ${
+            params.get("featured") ? "border-spark/30 bg-spark/[0.08] text-spark" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
           }`}
         >
           <input
@@ -83,12 +85,12 @@ export function DirectoryFilters({ facets }: { facets: Facets }) {
             checked={!!params.get("featured")}
             onChange={(e) => update("featured", e.target.checked ? "1" : "")}
           />
-          ★ Buildemics Researchers
+          ★ Researchers only
         </label>
         {active && (
           <button
             type="button"
-            className="btn-ghost px-3 py-2"
+            className="btn-ghost h-8 px-3 text-[13px]"
             onClick={() => {
               setQ("");
               startTransition(() => router.replace(pathname, { scroll: false }));
@@ -125,11 +127,12 @@ function Select({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`max-w-[11rem] rounded-full border px-3.5 py-2 text-sm font-medium focus:ring-2 focus:ring-spark/20 focus:outline-none ${
-        value ? "border-spark bg-lavender text-deep" : "border-line bg-white text-ink hover:border-spark"
+      className={`h-8 max-w-[11rem] cursor-pointer appearance-none rounded-full border bg-[length:10px] bg-[right_0.7rem_center] bg-no-repeat pr-7 pl-3 text-[13px] transition-colors focus:ring-[3px] focus:ring-spark/10 focus:outline-none ${
+        value ? "border-spark/30 bg-spark/[0.08] text-spark" : "border-line/80 bg-white text-muted hover:border-ink/20 hover:text-ink"
       }`}
+      style={{ backgroundImage: CHEVRON }}
     >
-      <option value="">{label}: any</option>
+      <option value="">{label}</option>
       {opts.map((o) => (
         <option key={o} value={o}>
           {o}

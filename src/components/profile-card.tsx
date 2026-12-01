@@ -7,53 +7,54 @@ export function ProfileCard({ p }: { p: PublicProfile }) {
   const meta = [p.school, p.grade ? gradeLabel(p.grade) : ""].filter(Boolean).join(" · ");
   const highlight = p.research[0] ?? p.projects[0];
   return (
-    <article
-      className={`group relative flex h-full flex-col rounded-2xl border bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_32px_-12px_rgba(92,31,208,0.35)] focus-within:ring-2 focus-within:ring-spark ${
-        p.featured ? "border-lilac/70" : "border-line hover:border-lilac"
-      }`}
-    >
-      {p.featured && <div className="brand-gradient absolute inset-x-0 top-0 h-1 rounded-t-2xl" aria-hidden />}
-      <div className="flex items-start gap-3.5">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-line/80 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:shadow-lift focus-within:border-spark">
+      <div className="flex items-start gap-3">
         <Avatar name={p.name} />
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-base font-bold text-ink">
+        <div className="min-w-0 flex-1 pt-0.5">
+          <h3 className="truncate text-[16px] font-semibold text-ink">
             <Link href={`/students/${p.slug}`} className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none">
               {p.name}
             </Link>
           </h3>
-          {meta && <p className="truncate text-xs text-muted">{meta}</p>}
-          {p.featured && (
-            <div className="mt-1.5">
-              <ResearcherBadge programme={p.programme} />
-            </div>
-          )}
+          {meta && <p className="truncate text-[13px] text-muted">{meta}</p>}
         </div>
       </div>
 
-      <p className="mt-3.5 line-clamp-2 text-sm leading-relaxed text-ink/90">{p.headline}</p>
-
-      {highlight && (
-        <div className="mt-3 rounded-xl bg-lavender/70 px-3 py-2">
-          <p className="text-[11px] font-semibold tracking-wide text-spark uppercase">{p.research[0] ? "Research" : "Project"}</p>
-          <p className="line-clamp-1 text-sm font-medium text-ink">{highlight.title}</p>
+      {p.featured && (
+        <div className="mt-3">
+          <ResearcherBadge programme={p.programme} />
         </div>
       )}
 
+      <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-ink/85">{p.headline}</p>
+
+      {highlight && (
+        <p className="mt-3 line-clamp-1 border-l-2 border-lilac/70 pl-2.5 text-[13px] text-muted">
+          <span className="text-subtle">{p.research[0] ? "Research" : "Project"} · </span>
+          {highlight.title}
+        </p>
+      )}
+
       <div className="relative z-10 mt-auto flex flex-wrap gap-1.5 pt-4">
-        {p.skills.slice(0, 4).map((s) => (
-          <Link key={s} href={`/?skill=${encodeURIComponent(s)}`} className="chip hover:bg-spark hover:text-white" title={`Students skilled in ${s}`}>
+        {p.skills.slice(0, 3).map((s) => (
+          <Link
+            key={s}
+            href={`/?skill=${encodeURIComponent(s)}`}
+            className="tag transition-colors hover:border-spark/40 hover:text-spark"
+            title={`Students skilled in ${s}`}
+          >
             {s}
           </Link>
         ))}
-        {p.skills.length > 4 && <span className="chip bg-chalk text-muted">+{p.skills.length - 4}</span>}
+        {p.skills.length > 3 && <span className="tag border-transparent text-subtle">+{p.skills.length - 3}</span>}
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-muted">
-        <span>
-          {p.research.length} research · {p.projects.length} project{p.projects.length === 1 ? "" : "s"}
-        </span>
-        <span className="font-semibold text-spark transition group-hover:translate-x-0.5">View profile →</span>
-      </div>
+      <span
+        aria-hidden
+        className="absolute top-5 right-5 text-subtle opacity-0 transition duration-200 group-hover:translate-x-0.5 group-hover:text-spark group-hover:opacity-100"
+      >
+        →
+      </span>
     </article>
   );
 }

@@ -152,13 +152,13 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
     <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
       <div className="min-w-0 space-y-6">
         {/* STEP 1: consent */}
-        <section className="panel p-5 sm:p-6" aria-labelledby="consent-h">
+        <section className="panel p-6 sm:p-7" aria-labelledby="consent-h">
           <StepTitle n={1} id="consent-h" title="Directory consent" />
-          <label className="mt-3 flex cursor-pointer items-start gap-4 rounded-xl border border-line p-4 hover:border-lilac">
+          <label className="mt-4 flex cursor-pointer items-start gap-4 rounded-xl border border-line/80 p-4 transition-colors hover:border-lilac/70">
             <Toggle checked={consent} disabled={consentPending} onChange={toggleConsent} label="Show my profile in the Buildemics public directory" />
             <span>
-              <span className="block font-semibold">Show my profile in the Buildemics public directory.</span>
-              <span className="mt-0.5 block text-sm text-muted">
+              <span className="block text-[15px] font-medium">Show my profile in the Buildemics public directory.</span>
+              <span className="mt-0.5 block text-[14px] text-muted">
                 Nothing is public without this. When on, your published card can be seen by anyone and by search engines and AI assistants. Turn it off at
                 any time and your profile disappears immediately.
               </span>
@@ -167,20 +167,20 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
         </section>
 
         {/* STEP 2: upload */}
-        <section className="panel p-5 sm:p-6" aria-labelledby="upload-h">
+        <section className="panel p-6 sm:p-7" aria-labelledby="upload-h">
           <StepTitle n={2} id="upload-h" title="Upload your resume and projects" />
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-[14px] text-muted">
             AI reads these once to draft your card. Files are not stored. <span className="whitespace-nowrap">Engine: {aiEngine}.</span>
           </p>
 
           <div className="mt-4">
             <span className="label">Resume (PDF)</span>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line bg-chalk/60 px-4 py-6 text-center hover:border-spark">
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-chalk/50 px-4 py-8 text-center transition-colors hover:border-spark/50 hover:bg-lavender/40">
               <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(e) => setResume(e.target.files?.[0] ?? null)} />
-              <span className="text-sm font-semibold text-spark">{resume ? resume.name : "Choose a PDF"}</span>
-              <span className="text-xs text-muted">{resume ? `${(resume.size / 1024).toFixed(0)} KB` : "Max 4 MB. Messy formatting is fine."}</span>
+              <span className="text-[14px] font-medium text-spark">{resume ? resume.name : "Choose a PDF"}</span>
+              <span className="text-[12px] text-muted">{resume ? `${(resume.size / 1024).toFixed(0)} KB` : "Max 4 MB. Messy formatting is fine."}</span>
             </label>
-            <a href="/sample-resume.pdf" download className="mt-1.5 inline-block text-xs text-muted hover:text-spark">
+            <a href="/sample-resume.pdf" download className="mt-1.5 inline-block text-[12px] text-muted hover:text-spark">
               No resume handy? Download a sample to try.
             </a>
           </div>
@@ -198,7 +198,7 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
                 </button>
               )}
             </div>
-            {projects.length === 0 && <p className="mt-1 text-sm text-muted">Add GitHub repos, papers, posters, videos or a short description.</p>}
+            {projects.length === 0 && <p className="mt-1 text-[14px] text-muted">Add GitHub repos, papers, posters, videos or a short description.</p>}
             <div className="mt-2 space-y-3">
               {projects.map((p, i) => (
                 <div key={p.id} className="rounded-xl border border-line p-3">
@@ -213,16 +213,16 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
                     onChange={(e) => setProjects((ps) => ps.map((x) => (x.id === p.id ? { ...x, description: e.target.value } : x)))}
                   />
                   <div className="mt-2 flex items-center justify-between gap-2">
-                    <label className="cursor-pointer text-xs text-muted hover:text-spark">
+                    <label className="cursor-pointer text-[12px] text-muted hover:text-spark">
                       <input
                         type="file"
                         accept=".pdf,.txt,.md,.ipynb,.py,.csv"
                         className="sr-only"
                         onChange={(e) => setProjects((ps) => ps.map((x) => (x.id === p.id ? { ...x, file: e.target.files?.[0] ?? null } : x)))}
                       />
-                      📎 {p.file ? p.file.name : "Attach a file (PDF, text, notebook)"}
+                      {p.file ? p.file.name : "+ Attach a file (PDF, text, notebook)"}
                     </label>
-                    <button type="button" className="text-xs text-muted hover:text-red-600" onClick={() => setProjects((ps) => ps.filter((x) => x.id !== p.id))}>
+                    <button type="button" className="text-[12px] text-muted hover:text-red-600" onClick={() => setProjects((ps) => ps.filter((x) => x.id !== p.id))}>
                       Remove project {i + 1}
                     </button>
                   </div>
@@ -236,19 +236,19 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
             <textarea id="notes" className="input min-h-16" placeholder="e.g. I'm in Grade 11 at …, interested in …" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
 
-          <button type="button" className="btn-primary mt-5 w-full py-3 sm:w-auto" onClick={generate} disabled={generating || (!resume && !projects.length && !notes.trim())}>
+          <button type="button" className="btn-primary mt-6 h-10 w-full px-5 sm:w-auto" onClick={generate} disabled={generating || (!resume && !projects.length && !notes.trim())}>
             {generating ? (
               <>
                 <Spinner /> Reading your files…
               </>
             ) : (
-              <>✨ Generate my card with AI</>
+              <>Generate my profile with AI</>
             )}
           </button>
         </section>
 
         {/* STEP 3: review & edit */}
-        <section id="editor" className="panel scroll-mt-20 p-5 sm:p-6" aria-labelledby="edit-h">
+        <section id="editor" className="panel scroll-mt-20 p-6 sm:p-7" aria-labelledby="edit-h">
           <StepTitle n={3} id="edit-h" title="Review and edit" />
           {aiBanner && <p className="mt-3 rounded-xl bg-lavender px-3 py-2 text-sm text-deep">{aiBanner}</p>}
           {warnings.length > 0 && (
@@ -313,16 +313,16 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
           </div>
         </section>
 
-        <section className="panel border-red-100 p-5 sm:p-6">
-          <h2 className="font-semibold">Delete my account</h2>
-          <p className="mt-1 text-sm text-muted">Permanently removes your account and profile from Buildemics.</p>
+        <section className="rounded-2xl border border-line/70 p-6 sm:p-7">
+          <h2 className="text-[15px] font-semibold">Delete my account</h2>
+          <p className="mt-1 text-[14px] text-muted">Permanently removes your account and profile from Buildemics.</p>
           <form
             action={deleteAccount}
             onSubmit={(e) => {
               if (!confirm("Delete your account and profile permanently? This cannot be undone.")) e.preventDefault();
             }}
           >
-            <button className="btn mt-3 border border-red-200 text-red-700 hover:bg-red-50">Delete account</button>
+            <button className="btn mt-3 border border-line text-red-700 hover:border-red-200 hover:bg-red-50">Delete account</button>
           </form>
         </section>
       </div>
@@ -373,20 +373,20 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
               {msg.text}
             </p>
           )}
-          {dirty && <p className="text-xs font-medium text-amber-700">You have unsaved changes.</p>}
+          {dirty && <p className="text-[12px] font-medium text-amber-700">You have unsaved changes.</p>}
           {!published ? (
             <>
-              <button className="btn-primary w-full py-3" disabled={saving || !hasCard || !consent} onClick={() => save(true)}>
+              <button className="btn-primary h-10 w-full" disabled={saving || !hasCard || !consent} onClick={() => save(true)}>
                 {saving ? "Saving…" : "Save & publish"}
               </button>
-              {!consent && <p className="text-xs text-muted">Turn on directory consent (step 1) to publish.</p>}
+              {!consent && <p className="text-[12px] text-muted">Turn on directory consent (step 1) to publish.</p>}
               <button className="btn-secondary w-full" disabled={saving || !hasCard} onClick={() => save()}>
                 Save draft
               </button>
             </>
           ) : (
             <>
-              <button className="btn-primary w-full py-3" disabled={saving || !hasCard} onClick={() => save()}>
+              <button className="btn-primary h-10 w-full" disabled={saving || !hasCard} onClick={() => save()}>
                 {saving ? "Saving…" : "Save changes"}
               </button>
               <button className="btn-ghost w-full" disabled={saving} onClick={() => save(false)}>
@@ -407,17 +407,17 @@ export function ProfileBuilder({ initial, aiEngine }: { initial: Initial; aiEngi
 
 function StepTitle({ n, title, id }: { n: number; title: string; id: string }) {
   return (
-    <h2 id={id} className="flex items-center gap-2.5 text-lg font-bold">
-      <span className="grid size-7 place-items-center rounded-full bg-lavender text-sm font-bold text-spark">{n}</span>
+    <h2 id={id} className="flex items-baseline gap-3 text-[17px] font-semibold">
+      <span className="font-display text-[13px] font-semibold text-spark tabular">0{n}</span>
       {title}
     </h2>
   );
 }
 
 function StatusPill({ live, consent, published }: { live: boolean; consent: boolean; published: boolean }) {
-  if (live) return <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">● Live</span>;
+  if (live) return <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[12px] font-medium text-emerald-700"><span className="size-1.5 rounded-full bg-emerald-500" />Live</span>;
   const why = !consent ? "Hidden: no consent" : !published ? "Draft" : "Hidden";
-  return <span className="rounded-full bg-chalk px-2 py-0.5 text-xs font-semibold text-muted">{why}</span>;
+  return <span className="rounded-full bg-chalk px-2 py-0.5 text-[12px] font-medium text-muted">{why}</span>;
 }
 
 function Toggle({ checked, onChange, disabled, label, small }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; label: string; small?: boolean }) {
@@ -432,10 +432,10 @@ function Toggle({ checked, onChange, disabled, label, small }: { checked: boolea
         e.preventDefault();
         onChange(!checked);
       }}
-      className={`relative shrink-0 rounded-full transition ${small ? "h-5 w-9" : "h-7 w-12"} ${checked ? "bg-spark" : "bg-line"} disabled:opacity-60`}
+      className={`relative shrink-0 rounded-full transition-colors ${small ? "h-5 w-9" : "h-6 w-11"} ${checked ? "bg-spark" : "bg-ink/15"} disabled:opacity-60`}
     >
       <span
-        className={`absolute top-0.5 left-0.5 rounded-full bg-white shadow transition ${small ? "size-4" : "size-6"} ${checked ? (small ? "translate-x-4" : "translate-x-5") : ""}`}
+        className={`absolute top-0.5 left-0.5 rounded-full bg-white shadow transition ${small ? "size-4" : "size-5"} ${checked ? (small ? "translate-x-4" : "translate-x-5") : ""}`}
       />
     </button>
   );
@@ -468,7 +468,7 @@ function WorkEditor({ title, items, onChange }: { title: string; items: WorkItem
           + Add
         </button>
       </div>
-      {items.length === 0 && <p className="mt-1 text-sm text-muted">Nothing yet.</p>}
+      {items.length === 0 && <p className="mt-1 text-[14px] text-muted">Nothing yet.</p>}
       <div className="mt-2 space-y-3">
         {items.map((w, i) => (
           <div key={i} className="rounded-xl border border-line bg-chalk/40 p-3">
@@ -488,7 +488,7 @@ function WorkEditor({ title, items, onChange }: { title: string; items: WorkItem
                 onBlur={(e) => set(i, { tags: e.target.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8) })}
               />
             </div>
-            <div className="mt-2 flex justify-end gap-1 text-xs">
+            <div className="mt-2 flex justify-end gap-1 text-[12px]">
               <button type="button" className="btn-ghost px-2 py-1" onClick={() => move(i, -1)} aria-label="Move up">↑</button>
               <button type="button" className="btn-ghost px-2 py-1" onClick={() => move(i, 1)} aria-label="Move down">↓</button>
               <button type="button" className="btn-ghost px-2 py-1 hover:text-red-600" onClick={() => onChange(items.filter((_, j) => j !== i))}>

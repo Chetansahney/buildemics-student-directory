@@ -1,60 +1,100 @@
 @import "tailwindcss";
 
 @theme {
+  /* Buildemics brand */
   --color-spark: #5c1fd0;
   --color-deep: #2f1aa3;
   --color-lilac: #ba8cee;
   --color-ink: #252829;
   --color-chalk: #f1f5f6;
   --color-lavender: #f4f2ff;
-  --color-muted: #5f6668;
-  --color-line: #e2e6ea;
+
+  /* Neutrals derived from Ink, for hierarchy without new hues */
+  --color-muted: #6b7275;
+  --color-subtle: #9aa1a4;
+  --color-line: #e4e8ea;
+  --color-hairline: #edf0f1;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(37 40 41 / 0.04), 0 1px 1px rgb(37 40 41 / 0.02);
+  --shadow-lift: 0 1px 2px rgb(37 40 41 / 0.04), 0 12px 28px -10px rgb(47 26 163 / 0.16);
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   background: var(--color-chalk);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /* Inter alternates: open digits (cv05/cv11), straight-sided forms (ss01), rounded quotes (ss03) */
+  font-feature-settings: "cv11", "ss01", "ss03", "cv05";
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.brand-gradient {
-  background-image: linear-gradient(135deg, var(--color-lilac) 0%, var(--color-spark) 45%, var(--color-deep) 100%);
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.text-gradient {
-  background-image: linear-gradient(90deg, var(--color-spark), var(--color-deep));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-lavender);
+  color: var(--color-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-spark);
+  outline-offset: 2px;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-medium whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45;
 }
 @utility btn-primary {
-  @apply btn bg-spark text-white shadow-sm hover:bg-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark;
+  @apply btn bg-spark text-white hover:bg-deep;
 }
 @utility btn-secondary {
-  @apply btn border border-line bg-white text-ink hover:border-spark hover:text-spark;
+  @apply btn border border-line bg-white text-ink hover:border-ink/25;
 }
 @utility btn-ghost {
-  @apply btn text-muted hover:bg-lavender hover:text-spark;
+  @apply btn text-muted hover:bg-ink/[0.04] hover:text-ink;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-spark focus:ring-2 focus:ring-spark/15 focus:outline-none;
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink transition-colors placeholder:text-subtle hover:border-ink/20 focus:border-spark focus:ring-[3px] focus:ring-spark/10 focus:outline-none;
 }
 @utility label {
-  @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase;
+  @apply mb-1.5 block text-[13px] font-medium text-ink;
+}
+@utility eyebrow {
+  @apply text-[12px] font-medium tracking-[0.06em] text-subtle uppercase;
 }
 @utility chip {
-  @apply inline-flex items-center rounded-full bg-lavender px-2.5 py-1 text-xs font-medium text-deep;
+  @apply inline-flex items-center rounded-full bg-lavender px-2.5 py-0.5 text-[12px] font-medium text-deep;
+}
+@utility tag {
+  @apply inline-flex items-center rounded-md border border-hairline bg-white px-2 py-0.5 text-[12px] text-muted;
 }
 @utility panel {
-  @apply rounded-2xl border border-line bg-white;
+  @apply rounded-2xl border border-line/80 bg-white shadow-card;
 }

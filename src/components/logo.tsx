@@ -2,12 +2,13 @@ import Link from "next/link";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Buildemics Student Directory home">
-      <span className="brand-gradient grid size-8 place-items-center rounded-lg text-sm font-extrabold text-white shadow-sm">B</span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-bold tracking-tight text-ink">Buildemics</span>
-        <span className="hidden text-[11px] font-medium text-muted sm:block">Student Directory</span>
+    <Link href="/" className="group flex items-center gap-2" aria-label="Buildemics Student Directory home">
+      <span className="grid size-7 place-items-center rounded-[9px] bg-spark font-display text-[14px] font-bold text-white transition-colors group-hover:bg-deep">
+        B
       </span>
+      <span className="font-display text-[15px] font-semibold tracking-tight text-ink">Buildemics</span>
+      <span className="hidden h-4 w-px bg-line sm:block" aria-hidden />
+      <span className="hidden text-[14px] text-muted sm:block">Students</span>
     </Link>
   );
 }

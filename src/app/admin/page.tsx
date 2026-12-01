@@ -18,17 +18,17 @@ export default async function AdminPage() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Admin · Buildemics Researchers</h1>
-          <p className="text-sm text-muted">Mark students who completed a research programme. They get the badge and are listed first.</p>
+          <h1 className="text-[28px] font-semibold">Buildemics Researchers</h1>
+          <p className="mt-1 text-[14px] text-muted">Mark students who completed a research programme. They get the badge and are listed first.</p>
         </div>
         <ReindexButton />
       </div>
       <div className="panel overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-line bg-chalk/60 text-xs tracking-wide text-muted uppercase">
+          <thead className="border-b border-line/70 text-[12px] font-medium tracking-[0.06em] text-subtle uppercase">
             <tr>
               <th className="px-4 py-3">Student</th>
               <th className="px-4 py-3">Visibility</th>
@@ -41,7 +41,7 @@ export default async function AdminPage() {
               return (
                 <tr key={r.id} className="border-b border-line/70 last:border-0">
                   <td className="px-4 py-3 align-top">
-                    <p className="font-semibold">{r.name || <span className="text-muted italic">No card yet</span>}</p>
+                    <p className="font-medium">{r.name || <span className="text-muted italic">No card yet</span>}</p>
                     <p className="text-xs text-muted">{r.user.email}</p>
                   </td>
                   <td className="px-4 py-3 align-top">

@@ -26,15 +26,15 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
           placeholder={mode === "signup" ? "At least 8 characters" : ""}
         />
       </div>
-      {state?.error && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>}
-      <button className="btn-primary w-full py-3" disabled={pending}>
+      {state?.error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[13px] text-red-700">{state.error}</p>}
+      <button className="btn-primary h-10 w-full" disabled={pending}>
         {pending ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}
       </button>
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-[13px] text-muted">
         {mode === "login" ? (
-          <>New here? <Link className="font-semibold text-spark" href="/signup">Create a profile</Link></>
+          <>New here? <Link className="font-medium text-spark hover:underline" href="/signup">Create a profile</Link></>
         ) : (
-          <>Already have an account? <Link className="font-semibold text-spark" href="/login">Log in</Link></>
+          <>Already have an account? <Link className="font-medium text-spark hover:underline" href="/login">Log in</Link></>
         )}
       </p>
     </form>

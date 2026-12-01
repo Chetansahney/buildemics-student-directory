@@ -22,15 +22,15 @@ export function ShareButton({ title, text }: { title: string; text: string }) {
 
   const enc = (s: string) => encodeURIComponent(s);
   return (
-    <div className="flex items-center gap-2">
-      <button onClick={share} className="btn-primary px-4 py-2">
+    <div className="flex items-center gap-1.5">
+      <button onClick={share} className="btn-secondary">
         <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 11v4.5A1.5 1.5 0 005.5 17h9a1.5 1.5 0 001.5-1.5V11" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {copied ? "Link copied!" : "Share"}
       </button>
       <button
-        className="btn-secondary px-3 py-2"
+        className="btn-ghost px-3"
         aria-label="Share on LinkedIn"
         onClick={() =>
           window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${enc(window.location.href)}`, "_blank", "noopener")
