@@ -1,5 +1,7 @@
 # Buildemics Student Directory
 
+**Live:** https://buildemics-student-directory-delta.vercel.app
+
 A public, searchable directory of Buildemics students. A student logs in, opts in to the directory, uploads a resume and/or projects, and an LLM turns them into a structured, editable profile card. Published cards appear in a public directory that people and AI search engines can read and cite.
 
 **Stack:** Next.js 16 (App Router, server components and server actions), TypeScript, Tailwind CSS v4, Prisma, Postgres, Gemini or any OpenAI-compatible LLM.
@@ -76,7 +78,7 @@ No Postgres installed? `npx prisma dev` starts a local one. Use its TCP URL and 
 ## Deploy (Vercel + Neon)
 
 1. Create a Postgres database (Neon, Supabase or Prisma Postgres) and copy its connection string.
-2. Import the repo in Vercel and set `DATABASE_URL`, `AUTH_SECRET`, `GEMINI_API_KEY` (optional) and `NEXT_PUBLIC_SITE_URL`.
+2. Import the repo in Vercel and set `DATABASE_URL`, `DATABASE_URL_UNPOOLED` (the Neon integration sets both), `AUTH_SECRET`, `GEMINI_API_KEY` (optional) and `NEXT_PUBLIC_SITE_URL`.
 3. Deploy. `npm run build` runs `prisma migrate deploy` automatically.
 4. Seed once from your machine: `DATABASE_URL=... npm run db:seed`.
 

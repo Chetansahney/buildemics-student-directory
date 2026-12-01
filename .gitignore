@@ -45,3 +45,6 @@ AGENTS.md
 CLAUDE.md
 .claude/
 !.env.example
+
+.vercel
+.env*
