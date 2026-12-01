@@ -171,13 +171,17 @@ export async function searchDirectory(f: DirectoryFilters) {
     }
     const sims = list.map((p) => (qv && p.embedding ? cosine(qv, p.embedding) : 0));
     mode = qv ? "semantic" : "keyword";
-    const threshold = Number(process.env.SEMANTIC_THRESHOLD || 0.6);
+    // Embedding similarities sit in a narrow band (~0.5–0.7), so a fixed cutoff can't separate
+    // matches from noise. A profile is a semantic hit only if it is close to the best match.
+    const floor = Number(process.env.SEMANTIC_THRESHOLD || 0.55);
+    const best = Math.max(...sims, 0);
+    const cutoff = Math.max(floor, best - Number(process.env.SEMANTIC_MARGIN || 0.03));
     const scored = list
       .map((p, i) => {
         const l = lex[i] / maxLex;
         const s = sims[i];
-        const semantic = qv ? Math.max(0, (s - threshold) / (1 - threshold)) : 0;
-        return { p, score: qv ? 0.6 * semantic + 0.4 * l : l, hit: lex[i] > 0 || (qv ? s >= threshold : false) };
+        const semantic = qv && best > floor ? Math.max(0, (s - floor) / (best - floor)) : 0;
+        return { p, score: qv ? 0.6 * semantic + 0.4 * l : l, hit: lex[i] > 0 || (qv ? s >= cutoff : false) };
       })
       .filter((x) => x.hit)
       // Featured researchers still float up when relevance is close

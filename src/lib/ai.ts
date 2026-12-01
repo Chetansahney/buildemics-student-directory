@@ -137,26 +137,69 @@ function groundCard(card: Card, source: string, input: ExtractInput): { card: Ca
   return { card: { ...card, links, contactEmail, projects, research: fixItems(card.research) }, warnings };
 }
 
-async function callGemini(input: ExtractInput, key: string): Promise<unknown> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const parts: Record<string, unknown>[] = [{ text: buildUserPrompt(input) }];
-  if (!input.resumeText.trim() && input.resumePdf && input.resumePdf.byteLength < 15_000_000) {
-    parts.push({ inline_data: { mime_type: "application/pdf", data: Buffer.from(input.resumePdf).toString("base64") } });
-  }
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+/** Last Gemini model that answered, shown to the student as the engine. */
+let lastGeminiModel = "";
+
+async function geminiRequest(model: string, parts: Record<string, unknown>[], key: string, thinking: boolean, timeoutMs: number) {
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts }],
-      generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA },
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: "application/json",
+        responseSchema: RESPONSE_SCHEMA,
+        // Extraction doesn't need deep reasoning; low thinking keeps drafts to a few seconds.
+        ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+      },
     }),
-    signal: AbortSignal.timeout(55_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = await res.json();
-  const text: string = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
-  return JSON.parse(text);
+}
+
+async function callGemini(input: ExtractInput, key: string): Promise<unknown> {
+  const parts: Record<string, unknown>[] = [{ text: buildUserPrompt(input) }];
+  if (!input.resumeText.trim() && input.resumePdf && input.resumePdf.byteLength < 15_000_000) {
+    parts.push({ inline_data: { mime_type: "application/pdf", data: Buffer.from(input.resumePdf).toString("base64") } });
+  }
+  // Primary model, a quick retry for "high demand" errors, then a lighter model as backup.
+  const primary = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  const backup = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest";
+  const attempts: { model: string; waitMs: number }[] = [
+    { model: primary, waitMs: 0 },
+    { model: primary, waitMs: 1500 },
+    { model: backup, waitMs: 0 },
+  ];
+  let lastError = "";
+  let primaryTimedOut = false;
+  for (const { model, waitMs } of attempts) {
+    // A slow primary won't get faster on retry: go straight to the backup model.
+    if (primaryTimedOut && model === primary) continue;
+    if (waitMs) await new Promise((r) => setTimeout(r, waitMs));
+    try {
+      let res = await geminiRequest(model, parts, key, true, model === primary ? 20_000 : 30_000);
+      // Some models reject the thinking setting; retry the same model without it.
+      if (res.status === 400 && /thinking/i.test(await res.clone().text())) {
+        res = await geminiRequest(model, parts, key, false, 25_000);
+      }
+      if (!res.ok) {
+        lastError = `Gemini ${model} ${res.status}: ${(await res.text()).slice(0, 200)}`;
+        if ([429, 500, 503, 504].includes(res.status)) continue;
+        throw new Error(lastError);
+      }
+      const data = await res.json();
+      const text: string = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
+      lastGeminiModel = data?.modelVersion || model;
+      return JSON.parse(text);
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : String(e);
+      if (!/timeout|aborted/i.test(lastError)) throw e;
+      if (model === primary) primaryTimedOut = true;
+    }
+  }
+  throw new Error(lastError || "Gemini unavailable");
 }
 
 async function callOpenAICompatible(input: ExtractInput, key: string): Promise<unknown> {
@@ -199,7 +242,7 @@ export async function extractCard(input: ExtractInput): Promise<ExtractResult> {
   try {
     if (process.env.GEMINI_API_KEY) {
       raw = await callGemini(input, process.env.GEMINI_API_KEY);
-      engine = aiEngineName();
+      engine = `Gemini (${lastGeminiModel})`;
     } else if (process.env.OPENAI_API_KEY) {
       raw = await callOpenAICompatible(input, process.env.OPENAI_API_KEY);
       engine = aiEngineName();
